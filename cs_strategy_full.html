@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS-портал — Контент-стратегия</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap');
+:root{--bg:#0d0f14;--bg2:#13161e;--bg3:#1a1e28;--border:#252a38;--border2:#2e3448;--text:#e8eaf0;--muted:#7a8099;--dim:#4a5168;--accent:#f0b429;--blue:#3a7bd5;--green:#34c97e;--red:#e05252;--purple:#9b7fe8;--teal:#3ecfcf;--pink:#e07bb5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.7}
+nav{position:sticky;top:0;z-index:100;background:rgba(13,15,20,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;gap:2rem;height:50px}
+.nav-logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;color:var(--accent);white-space:nowrap}
+.nav-links{display:flex;gap:1.25rem;overflow-x:auto}
+.nav-links a{font-size:12px;color:var(--muted);text-decoration:none;white-space:nowrap;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.page{max-width:920px;margin:0 auto;padding:3rem 2rem 6rem}
+.hero{margin-bottom:3.5rem}
+.hero-tag{display:inline-flex;align-items:center;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(240,180,41,.25);border-radius:4px;padding:3px 10px;margin-bottom:1.25rem}
+h1{font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;line-height:1.2;margin-bottom:1rem}
+h1 span{color:var(--accent)}
+.lead{font-size:14px;color:var(--muted);max-width:600px;line-height:1.8;margin-bottom:1.5rem}
+.meta-row{display:flex;gap:10px;flex-wrap:wrap}
+.meta-pill{font-size:12px;color:var(--muted);background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:4px 12px}
+.section{margin-bottom:4rem}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:1.5rem;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.sec-num{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;color:var(--dim);letter-spacing:.1em}
+.sec-title{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;margin-bottom:16px;overflow:hidden}
+.card-header{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border)}
+.cnum{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;flex-shrink:0}
+.cn1{background:rgba(58,123,213,.2);color:var(--blue)}
+.cn2{background:rgba(52,201,126,.15);color:var(--green)}
+.cn3{background:rgba(240,180,41,.15);color:var(--accent)}
+.cn4{background:rgba(155,127,232,.15);color:var(--purple)}
+.card-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;flex:1}
+.card-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.badge{font-size:11px;font-weight:500;padding:3px 9px;border-radius:4px;white-space:nowrap}
+.b-green{background:rgba(52,201,126,.15);color:var(--green);border:1px solid rgba(52,201,126,.3)}
+.b-blue{background:rgba(58,123,213,.15);color:var(--blue);border:1px solid rgba(58,123,213,.3)}
+.b-amber{background:rgba(240,180,41,.15);color:var(--accent);border:1px solid rgba(240,180,41,.3)}
+.b-purple{background:rgba(155,127,232,.15);color:var(--purple);border:1px solid rgba(155,127,232,.3)}
+.b-gray{background:var(--bg3);color:var(--muted);border:1px solid var(--border2)}
+.card-body{padding:18px}
+p.desc{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:16px}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.meta-item{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:9px 11px}
+.meta-key{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);margin-bottom:3px}
+.meta-val{font-size:12px;color:var(--text);line-height:1.4}
+.pcc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
+.pc{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:10px 11px}
+.pc-label{font-size:11px;font-weight:500;margin-bottom:6px}
+.pl{color:var(--green)}.ml{color:var(--red)}.cl{color:var(--accent)}
+.pclist{list-style:none}
+.pclist li{font-size:12px;color:var(--muted);padding:3px 0 3px 13px;position:relative;border-bottom:1px solid var(--border);line-height:1.4}
+.pclist li:last-child{border-bottom:none}
+.pos li::before{content:'+';position:absolute;left:0;color:var(--green);font-weight:600}
+.neg li::before{content:'-';position:absolute;left:0;color:var(--red);font-weight:600}
+.con li::before{content:'>';position:absolute;left:0;color:var(--accent);font-weight:600}
+.open-label{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);margin-bottom:6px}
+.tag-list{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:11px;color:var(--muted);background:var(--bg3);border:1px solid var(--border2);border-radius:4px;padding:2px 9px}
+.funnel-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.fc{background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.fc-top{padding:12px 15px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.dt{background:#69C9D0}.di{background:#aaa}.dy{background:#E24B4A}
+.pname{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px}
+.pdesc{font-size:11px;color:var(--muted)}
+.fc-body{padding:12px 15px}
+.fstep{display:flex;gap:8px;margin-bottom:8px}
+.fnum{width:18px;height:18px;border-radius:50%;background:var(--bg3);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--dim);flex-shrink:0;margin-top:2px}
+.ftext{font-size:12px;color:var(--muted);line-height:1.5}
+.ftext strong{color:var(--text);font-weight:500}
+.farrow{text-align:center;color:var(--dim);font-size:11px;margin:3px 0}
+.fcta{margin-top:10px;padding:8px 10px;background:var(--bg3);border-radius:6px;font-size:11px;color:var(--accent);line-height:1.4}
+.research-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:14px}
+.research-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.research-title::before{content:'';display:inline-block;width:3px;height:15px;background:var(--accent);border-radius:2px}
+.stat-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.stat-box{flex:1;min-width:100px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:10px;text-align:center}
+.snum{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;margin-bottom:3px}
+.slabel{font-size:11px;color:var(--muted);line-height:1.3}
+.sy{color:var(--accent)}.sg{color:var(--green)}.sb{color:var(--blue)}.spu{color:var(--purple)}
+.algo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}
+.algo-box{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:9px;text-align:center}
+.algo-name{font-size:12px;font-weight:500;margin-bottom:2px}
+.algo-w{font-size:11px;color:var(--muted)}
+.hook-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.hook{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:11px}
+.hook-name{font-size:12px;font-weight:500;color:var(--accent);margin-bottom:5px}
+.hook-f{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:5px;font-style:italic}
+.hook-w{font-size:11px;color:var(--dim);line-height:1.4}
+.rtext{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:12px}
+.comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.comp-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:15px 17px}
+.comp-hd{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.comp-logo{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex-shrink:0}
+.la{background:rgba(240,180,41,.15);color:var(--accent)}
+.lb{background:rgba(58,123,213,.15);color:var(--blue)}
+.lc{background:rgba(52,201,126,.15);color:var(--green)}
+.ld{background:rgba(155,127,232,.15);color:var(--purple)}
+.le{background:rgba(224,93,177,.15);color:var(--pink)}
+.lf{background:rgba(62,207,207,.15);color:var(--teal)}
+.lh{background:rgba(224,82,82,.15);color:var(--red)}
+.comp-name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px}
+.comp-url{font-size:11px;color:var(--muted)}
+.comp-stats-g{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:9px}
+.cstat{background:var(--bg3);border-radius:6px;padding:7px 9px}
+.cstat-k{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-bottom:2px}
+.cstat-v{font-size:12px;color:var(--text)}
+.cstat-vi{font-size:12px;color:var(--muted);font-style:italic}
+.comp-desc{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:9px}
+.comp-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:9px}
+.comp-tag{font-size:11px;background:var(--bg3);border:1px solid var(--border2);border-radius:4px;padding:2px 8px;color:var(--muted)}
+.comp-tag-h{font-size:11px;background:rgba(52,201,126,.1);border:1px solid rgba(52,201,126,.3);border-radius:4px;padding:2px 8px;color:var(--green)}
+.dd-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dd-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:15px 17px}
+.dd-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.dd-do{color:var(--green)}.dd-dont{color:var(--red)}
+.dd-list{list-style:none}
+.dd-list li{font-size:12px;color:var(--muted);padding:5px 0 5px 17px;position:relative;border-bottom:1px solid var(--border);line-height:1.4}
+.dd-list li:last-child{border-bottom:none}
+.dd-list.do li::before{content:'v';position:absolute;left:0;color:var(--green);font-size:11px}
+.dd-list.dont li::before{content:'x';position:absolute;left:0;color:var(--red);font-size:11px}
+.steps-list{list-style:none;counter-reset:s}
+.steps-list li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted);line-height:1.5}
+.steps-list li:last-child{border-bottom:none}
+.steps-list li::before{content:counter(s);min-width:24px;height:24px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:11px;color:var(--accent);flex-shrink:0;margin-top:1px}
+.tbl-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:15px 17px;margin-top:1.5rem}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{padding:7px 8px;color:var(--muted);font-weight:500;text-align:left;border-bottom:1px solid var(--border2)}
+td{padding:7px 8px;color:var(--muted);border-bottom:1px solid var(--border);line-height:1.3}
+td:first-child{color:var(--text);font-weight:500}
+tr:last-child td{border-bottom:none}
+.yes{color:var(--green)}.no{color:var(--red)}.weak{color:var(--accent)}
+.note-block{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px 15px;font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:1.25rem}
+.note-block strong{color:var(--text);font-weight:500}
+.pred-hero{background:var(--bg2);border:2px solid rgba(240,180,41,.5);border-radius:10px;padding:20px 22px;margin-bottom:16px}
+.pred-hero-label{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+.pred-hero-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;margin-bottom:10px;line-height:1.4}
+.pred-hero-desc{font-size:13px;color:var(--muted);line-height:1.8}
+.pred-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.pred-box{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px 16px}
+.pred-box-title{font-size:13px;font-weight:500;margin-bottom:7px}
+.pred-box-desc{font-size:12px;color:var(--muted);line-height:1.7}
+.pred-formats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px}
+.pred-fmt{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.pred-fmt-num{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);margin-bottom:6px}
+.pred-fmt-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;margin-bottom:7px}
+.pred-fmt-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:9px}
+.pred-hook{font-size:12px;font-style:italic;color:var(--blue);background:rgba(58,123,213,.1);border-radius:6px;padding:7px 10px;line-height:1.5}
+.pred-con{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px 18px}
+.pred-con-title{font-size:13px;font-weight:500;margin-bottom:12px}
+.pred-con-row{display:flex;gap:10px;margin-bottom:9px;align-items:flex-start}
+.pred-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:7px}
+.pred-con-text{font-size:13px;color:var(--muted);line-height:1.6}
+.pred-con-text strong{color:var(--text);font-weight:500}
+.pred-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.pred-tag{font-size:12px;background:rgba(240,180,41,.1);color:var(--accent);border:1px solid rgba(240,180,41,.25);border-radius:4px;padding:3px 10px}
+footer{border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:12px;color:var(--dim)}
+@media(max-width:640px){.funnel-grid,.pcc,.comp-grid,.dd-grid,.algo-grid,.hook-grid,.meta-grid{grid-template-columns:1fr}nav{gap:1rem}h1{font-size:24px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">CS ПОРТАЛ · СТРАТЕГИЯ</div>
+  <div class="nav-links">
+    <a href="#asset">Наш актив</a>
+    <a href="#sites">Сайты</a>
+    <a href="#teams">Команды</a>
+    <a href="#content">Контент</a>
+    <a href="#funnel">Воронка</a>
+    <a href="#research">Исследования</a>
+    <a href="#rules">Правила</a>
+    <a href="#next">Шаги</a>
+  </div>
+</nav>
+
+<div class="page">
+
+<div class="hero">
+  <div class="hero-tag">Контент-стратегия 2025–2026</div>
+  <h1>Видео которое<br><span>ведёт на сайт</span></h1>
+  <p class="lead">С чего начать, кто вокруг, что снимать и как это работает. Только проверенные данные.</p>
+  <div class="meta-row">
+    <span class="meta-pill">Цель: переходы на сайт</span>
+    <span class="meta-pill">Платформы: TikTok · Instagram · YouTube Shorts</span>
+    <span class="meta-pill">Ниша: CS2 / киберспорт</span>
+  </div>
+</div>
+
+<!-- 01 НАШ АКТИВ -->
+<div class="section" id="asset">
+  <div class="sec-head"><span class="sec-num">01</span><span class="sec-title">Наш уникальный актив</span></div>
+
+  <div class="pred-hero">
+    <div class="pred-hero-label">Главный контент-угол портала</div>
+    <div class="pred-hero-title">Рейтинг предсказаний на матчи — это наш HLTV Rating</div>
+    <div class="pred-hero-desc">У HLTV есть рейтинг игроков — и весь их контент строится вокруг него. У нас есть рейтинг предсказаний — и это то же самое: эксклюзивный актив которого нет ни у одного конкурента. Именно он должен быть центром всей контент-стратегии, а не фоном. Каждый ролик должен либо вести на него, либо строиться вокруг него.</div>
+  </div>
+
+  <div class="pred-two">
+    <div class="pred-box">
+      <div class="pred-box-title">FOMO встроен автоматически</div>
+      <div class="pred-box-desc">Предсказания на матчи — встроенный триггер напряжения. Человек хочет знать кто выиграет до матча, и хочет проверить правильность после. Это заставляет возвращаться на сайт дважды — до и после игры. Такой петли нет ни у одного конкурента.</div>
+    </div>
+    <div class="pred-box">
+      <div class="pred-box-title">Контент-поводов бесконечно</div>
+      <div class="pred-box-desc">Каждый матч — это новый ролик. Каждый результат — это разбор. Каждая неделя — это итоги точности. Расписание турниров CS2 генерирует контент-календарь на весь год вперёд без необходимости придумывать темы.</div>
+    </div>
+  </div>
+
+  <div class="pred-formats">
+    <div class="pred-fmt">
+      <div class="pred-fmt-num">Формат 1 · Перед матчем</div>
+      <div class="pred-fmt-title">Разбор предсказания</div>
+      <div class="pred-fmt-desc">Короткий ролик до матча: почему ставим на команду X, какая статистика поддерживает, что говорит мета. Дедлайн встроен — «матч через 2 часа» это уже крючок.</div>
+      <div class="pred-hook">«Мы предсказали — проверь полный рейтинг на сайте»</div>
+    </div>
+    <div class="pred-fmt">
+      <div class="pred-fmt-num">Формат 2 · После матча</div>
+      <div class="pred-fmt-title">Угадали или нет</div>
+      <div class="pred-fmt-desc">Ролик с разбором точности: что предсказали, что случилось, почему ошиблись или угадали. Честность и разбор ошибок строит доверие сильнее чем только правильные ответы.</div>
+      <div class="pred-hook">«Мы ошиблись — вот почему» = высокое доверие аудитории</div>
+    </div>
+    <div class="pred-fmt">
+      <div class="pred-fmt-num">Формат 3 · Еженедельно</div>
+      <div class="pred-fmt-title">Точность за неделю</div>
+      <div class="pred-fmt-desc">Итог недели: сколько предсказаний сбылось, процент точности, топ-матч недели. Превращает разовые ролики в серию — даёт причину подписаться и следить.</div>
+      <div class="pred-hook">«Угадали 7 из 10 — смотри полные итоги»</div>
+    </div>
+  </div>
+
+  <div class="pred-con">
+    <div class="pred-con-title">Как встроить предсказания в каждый тип контента</div>
+    <div class="pred-con-row"><div class="pred-dot"></div><div class="pred-con-text"><strong>Развлекательный:</strong> хайлайт матча + «мы это предсказали» в конце ролика. Брендинг-элемент появляется в момент когда предсказание сбывается — запоминается.</div></div>
+    <div class="pred-con-row"><div class="pred-dot"></div><div class="pred-con-text"><strong>FOMO-контент:</strong> «матч через 2 часа — вот наш прогноз» — встроенный дедлайн создаёт срочность и ведёт на сайт прямо сейчас, а не потом.</div></div>
+    <div class="pred-con-row"><div class="pred-dot"></div><div class="pred-con-text"><strong>Обучающий:</strong> разбор «почему мы предсказали именно так» — готовый аналитический гайд. Показывает экспертность и объясняет как читать статистику.</div></div>
+    <div class="pred-con-row"><div class="pred-dot"></div><div class="pred-con-text"><strong>Маскот:</strong> персонаж реагирует на результат предсказания — радуется если угадали, удивляется если нет. Удержание внимания + нарратив серии.</div></div>
+    <div class="pred-con-row"><div class="pred-dot"></div><div class="pred-con-text"><strong>Главное правило:</strong> рейтинг предсказаний — это то чего нет у HLTV, Liquipedia, EGW и никого из конкурентов. Каждый ролик должен заканчиваться одним призывом: <strong>«полный рейтинг на сайте».</strong></div></div>
+    <div class="pred-tags">
+      <span class="pred-tag">Уникальный актив</span>
+      <span class="pred-tag">Встроенный FOMO</span>
+      <span class="pred-tag">Бесконечный контент-календарь</span>
+      <span class="pred-tag">Петля возврата на сайт</span>
+      <span class="pred-tag">Нет у конкурентов</span>
+    </div>
+  </div>
+</div>
+
+<!-- 02 КОНКУРЕНТЫ-САЙТЫ -->
+<div class="section" id="sites">
+  <div class="sec-head"><span class="sec-num">02</span><span class="sec-title">Конкуренты — аналитические сайты</span></div>
+  <div class="note-block"><strong>Два лагеря.</strong> Одни покрывают про-сцену. Другие работают с личной статистикой игрока. У большинства есть данные — но нет видео-контента. Это и есть незакрытое пространство.</div>
+
+  <p style="font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin-bottom:10px">Про-сцена и эспорт-аналитика</p>
+  <div class="comp-grid" style="margin-bottom:16px">
+    <div class="comp-card">
+      <div class="comp-hd"><div class="comp-logo la">HLTV</div><div><div class="comp-name">HLTV.org</div><div class="comp-url">hltv.org</div></div></div>
+      <div class="comp-stats-g">
+        <div class="cstat"><div class="cstat-k">TikTok</div><div class="cstat-v">81.3K подп · 3M лайков</div></div>
+        <div class="cstat"><div class="cstat-k">YouTube</div><div class="cstat-v">Интервью, фрагмуви, подкаст</div></div>
+      </div>
+      <div class="comp-desc">Единственный в нише с полноценным подкастом (HLTV Confirmed, 288 эп.) и интервью с топ-игроками. Сайт — основа, соцсети — дистрибуция. Контент вокруг уникального актива — рейтингов и статистики.</div>
+      <div class="comp-tags"><span class="comp-tag-h">Интервью с про-игроками</span><span class="comp-tag-h">Фрагмуви с турниров</span><span class="comp-tag-h">Подкаст HLTV Confirmed</span><span class="comp-tag-h">Анимированные скетчи</span></div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-hd"><div class="comp-logo lb">LQ</div><div><div class="comp-name">Liquipedia</div><div class="comp-url">liquipedia.net</div></div></div>
+      <div class="comp-stats-g">
+        <div class="cstat"><div class="cstat-k">TikTok</div><div class="cstat-v">50.1K подп · 591.6K лайков</div></div>
+        <div class="cstat"><div class="cstat-k">YouTube</div><div class="cstat-vi">Нет активного канала</div></div>
+      </div>
+      <div class="comp-desc">Крупнейшая эспорт-вики, главный конкурент HLTV по трафику. Глубокая база данных — но справочник без голоса и мнения. Контент в соцсетях минимальный, нет производства.</div>
+      <div class="comp-tags"><span class="comp-tag">Факты и статистика эспорта</span><span class="comp-tag">Нет видео-производства</span></div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-hd"><div class="comp-logo lc">EGW</div><div><div class="comp-name">EGamersWorld</div><div class="comp-url">egamersworld.com</div></div></div>
+      <div class="comp-stats-g">
+        <div class="cstat"><div class="cstat-k">TikTok</div><div class="cstat-vi">Нет данных</div></div>
+        <div class="cstat"><div class="cstat-k">Контент</div><div class="cstat-v">Статьи, тирлисты (текст)</div></div>
+      </div>
+      <div class="comp-desc">Покрывает новости, live-матчи, собственные рейтинги. Сравнение EGW vs HLTV vs Valve — их уникальный угол. Сильно завязаны на ставки, что отталкивает часть аудитории.</div>
+      <div class="comp-tags"><span class="comp-tag">Текстовый блог</span><span class="comp-tag">Видео-контента нет</span></div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-hd"><div class="comp-logo ld">BL</div><div><div class="comp-name">BLAST.tv</div><div class="comp-url">blast.tv</div></div></div>
+      <div class="comp-stats-g">
+        <div class="cstat"><div class="cstat-k">YouTube</div><div class="cstat-v">Хайлайты с ивентов</div></div>
+        <div class="cstat"><div class="cstat-k">Активность</div><div class="cstat-v">Только во время турниров</div></div>
+      </div>
+      <div class="comp-desc">Один из крупнейших организаторов турниров CS2. Активны в соцсетях во время турниров: хайлайты, интервью, статистика. Между ивентами — тишина.</div>
+      <div class="comp-tags"><span class="comp-tag-h">Хайлайты матчей</span><span class="comp-tag-h">Интервью на LAN</span><span class="comp-tag">Между турнирами — тишина</span></div>
+    </div>
+  </div>
+
+  <p style="font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin-bottom:10px">Личная статистика игрока</p>
+  <div class="comp-grid">
+    <div class="comp-card">
+      <div class="comp-hd"><div class="comp-logo le">LT</div><div><div class="comp-name">Leetify</div><div class="comp-url">leetify.com</div></div></div>
+      <div class="comp-stats-g">
+        <div class="cstat"><div class="cstat-k">YouTube</div><div class="cstat-v">Канал есть · низкая активность</div></div>
+        <div class="cstat"><div class="cstat-k">X (Twitter)</div><div class="cstat-v">1 632 поста — текст</div></div>
+      </div>
+      <div class="comp-desc">Лучший трекер личной статистики: aim stats, map breakdown по секторам, разбор фаз раунда. Есть блог с data-driven постами. Систематических видео нет.</div>
+      <div class="comp-tags"><span class="comp-tag-h">Уникальные данные по aim</span><span class="comp-tag">Видео-объяснений их данных нет</span></div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-hd"><div class="comp-logo lf">SC</div><div><div class="comp-name">Scope.gg</div><div class="comp-url">scope.gg</div></div></div>
+      <div class="comp-stats-g">
+        <div class="cstat"><div class="cstat-k">TikTok / YouTube</div><div class="cstat-vi">Нет данных</div></div>
+        <div class="cstat"><div class="cstat-k">Контент</div><div class="cstat-v">Текстовые гайды по гранатам</div></div>
+      </div>
+      <div class="comp-desc">Конкурент Leetify с упором на гранаты и подготовку к матчу. Лучшая база по гранатным позициям. Соцсети фактически отсутствуют — ни одного видео об этом.</div>
+      <div class="comp-tags"><span class="comp-tag-h">Лучшая база по гранатам</span><span class="comp-tag">Видео-контента нет</span></div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-hd"><div class="comp-logo lh">CS</div><div><div class="comp-name">CSStats.gg</div><div class="comp-url">csstats.gg</div></div></div>
+      <div class="comp-stats-g">
+        <div class="cstat"><div class="cstat-k">Соцсети</div><div class="cstat-vi">Отсутствуют</div></div>
+        <div class="cstat"><div class="cstat-k">Аудитория</div><div class="cstat-v">Казуальные игроки, новички</div></div>
+      </div>
+      <div class="comp-desc">Простейший трекер — синхронизируется со Steam, показывает базовые цифры. Популярен за простоту входа. Контент и соцсети отсутствуют полностью.</div>
+      <div class="comp-tags"><span class="comp-tag">Контент не найден</span></div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-hd"><div class="comp-logo lb">EC</div><div><div class="comp-name">Esports Charts</div><div class="comp-url">escharts.com</div></div></div>
+      <div class="comp-stats-g">
+        <div class="cstat"><div class="cstat-k">Соцсети / Видео</div><div class="cstat-vi">Нет данных</div></div>
+        <div class="cstat"><div class="cstat-k">Формат</div><div class="cstat-v">Аналитические отчёты</div></div>
+      </div>
+      <div class="comp-desc">Специализируются на зрительской аналитике: пиковые просмотры, часы просмотра, рейтинг турниров. Продукт для СМИ и организаций — не для рядового фаната. Видео не делают.</div>
+      <div class="comp-tags"><span class="comp-tag">B2B продукт</span><span class="comp-tag">Видео нет</span></div>
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+    <p style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin-bottom:12px">Кто что делает в видео</p>
+    <table>
+      <thead><tr><th>Сайт</th><th>TikTok</th><th>YouTube</th><th>Подкаст</th><th>Видео-гайды</th></tr></thead>
+      <tbody>
+        <tr><td>HLTV</td><td class="yes">Да · 81.3K</td><td class="yes">Фрагмуви + интервью</td><td class="yes">Да · 288 эп.</td><td class="no">Нет</td></tr>
+        <tr><td>Liquipedia</td><td class="weak">Слабо · 50K</td><td class="no">Нет</td><td class="no">Нет</td><td class="no">Нет</td></tr>
+        <tr><td>EGamersWorld</td><td class="no">Нет данных</td><td class="no">Нет данных</td><td class="no">Нет</td><td class="no">Нет</td></tr>
+        <tr><td>BLAST.tv</td><td class="no">Нет данных</td><td class="weak">Только на ивентах</td><td class="no">Нет</td><td class="no">Нет</td></tr>
+        <tr><td>Leetify</td><td class="no">Нет данных</td><td class="weak">Низкая активность</td><td class="no">Нет</td><td class="no">Нет</td></tr>
+        <tr><td>Scope.gg</td><td class="no">Нет данных</td><td class="no">Нет данных</td><td class="no">Нет</td><td class="no">Нет</td></tr>
+        <tr><td>CSStats.gg</td><td class="no">Нет</td><td class="no">Нет</td><td class="no">Нет</td><td class="no">Нет</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 03 КОНКУРЕНТЫ-КОМАНДЫ -->
+<div class="section" id="teams">
+  <div class="sec-head"><span class="sec-num">03</span><span class="sec-title">Конкуренты — CS2 команды</span></div>
+  <div class="note-block"><strong>Только проверенные данные.</strong> Цифры подписчиков взяты напрямую с официальных страниц или из скриншотов.</div>
+
+  <div class="card">
+    <div class="card-header"><div class="cnum" style="background:rgba(52,201,126,.15);color:var(--green)">NV</div><div><div class="card-title">Natus Vincere (NAVI)</div><div class="card-sub">@navi_gg · Украина · navi.gg</div></div><span class="badge b-green">Топ-5 CS2 2025</span></div>
+    <div class="card-body">
+      <div class="meta-grid">
+        <div class="meta-item"><div class="meta-key">TikTok</div><div class="meta-val">1.6M подписчиков · 26.3M лайков</div></div>
+        <div class="meta-item"><div class="meta-key">YouTube</div><div class="meta-val">Отдельный канал @NAVICounterStrike</div></div>
+      </div>
+      <p class="desc">Упор на личность игроков и живые моменты — не парадный контент, а «мусорный» человеческий: бэкстейдж турниров, реакции, тренировки. В 2025 ввели нового CS2-хоста (@Lana_Siiiii). Отдельный YouTube-канал только под CS2 — не смешивают с Dota/Valorant. Pinned видео: 355K просмотров.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="cnum" style="background:rgba(58,123,213,.15);color:var(--blue)">VIT</div><div><div class="card-title">Team Vitality</div><div class="card-sub">@teamvitality · Франция · vitality.gg</div></div><span class="badge b-blue">#1 CS2 2025 · 2 Мэйджора</span></div>
+    <div class="card-body">
+      <div class="meta-grid">
+        <div class="meta-item"><div class="meta-key">TikTok</div><div class="meta-val">1.4M подписчиков · 35.1M лайков</div></div>
+        <div class="meta-item"><div class="meta-key">Агентство</div><div class="meta-val">RushBee — внутренний продакшн для Gen Z</div></div>
+      </div>
+      <p class="desc">Единственная команда которая создала внутреннее агентство RushBee специально под нативный контент для TikTok, YouTube Shorts и Twitch. Не адаптируют — создают с нуля под каждую платформу. 2025: 2 Мэйджора, 9 трофеев — контент-поводов было максимально много. Коллаборации с Nescafe и Oakley.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="cnum" style="background:rgba(224,82,82,.15);color:var(--red)">G2</div><div><div class="card-title">G2 Esports</div><div class="card-sub">@g2esports · Европа · g2esports.com</div></div><span class="badge b-amber">Топ-10 CS2 2025</span></div>
+    <div class="card-body">
+      <div class="meta-grid">
+        <div class="meta-item"><div class="meta-key">TikTok</div><div class="meta-val">1.5M подписчиков · 47.7M лайков</div></div>
+        <div class="meta-item"><div class="meta-key">Частота</div><div class="meta-val">Минимум 3–4 раза в неделю</div></div>
+      </div>
+      <p class="desc">Делят контент на плановый (нарезки из стримов) и реактивный (тренды и вирусные форматы). Создают контент специально для TikTok, не репостят с YouTube. Мультигейм: CS2, Valorant, LoL, R6. Лучший CS2-ролик: m0NESY без рук на клавиатуре — 100.9K лайков.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="cnum" style="background:rgba(240,180,41,.15);color:var(--accent)">FZ</div><div><div class="card-title">FaZe Clan</div><div class="card-sub">@fazeclan · США · fazeclan.com</div></div><span class="badge b-purple">Финал Мэйджора Будапешт 2025</span></div>
+    <div class="card-body">
+      <div class="meta-grid">
+        <div class="meta-item"><div class="meta-key">TikTok @fazeclan</div><div class="meta-val">6.5M подписчиков · 128.4M лайков</div></div>
+        <div class="meta-item"><div class="meta-key">TikTok @fazegaming</div><div class="meta-val">901.7K подписчиков · 13M лайков</div></div>
+      </div>
+      <p class="desc">Огромные цифры FaZe — не CS2. Это наследие их content creator / influencer эры (FaZe Rug, FaZe Banks и др.). В декабре 2025 большинство крупных создателей покинули организацию. Сейчас перефокусируются на esports через структуру HardScope. @fazegaming (901K) ближе к игровому контенту.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="cnum" style="background:rgba(155,127,232,.15);color:var(--purple)">MT</div><div><div class="card-title">Monte Esports</div><div class="card-sub">@monte_esports · @MonteEsports · Украина</div></div><span class="badge b-gray">Ранг ~18 VRS · март 2026</span></div>
+    <div class="card-body">
+      <div class="meta-grid">
+        <div class="meta-item"><div class="meta-key">TikTok</div><div class="meta-val">40.9K подписчиков · 2M лайков</div></div>
+        <div class="meta-item"><div class="meta-key">YouTube @MonteEsports</div><div class="meta-val">19.5K подписчиков · 153 видео</div></div>
+        <div class="meta-item"><div class="meta-key">Instagram</div><div class="meta-val">32K подписчиков · 404 поста</div></div>
+        <div class="meta-item"><div class="meta-key">Пик просмотров</div><div class="meta-val">678K — BLAST Paris Major 2023</div></div>
+      </div>
+      <p class="desc">Из пяти команд — самая маленькая аудитория по всем платформам. В марте 2026 выиграли Copenhagen Gaming Week и поднялись с 38-го на 18-е место в VRS. 2M лайков при 40.9K подписчиков говорит о том что вирусные ролики были, но системного производства нет. 153 видео на YouTube при 19.5K подписчиков — контент публикуется, но рост не идёт.</p>
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+    <p style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin-bottom:12px">Сводная таблица</p>
+    <table>
+      <thead><tr><th>Команда</th><th>TikTok</th><th>CS2-контент</th><th>Бэкстейдж</th><th>Нативный продакшн</th></tr></thead>
+      <tbody>
+        <tr><td>NAVI</td><td class="yes">1.6M</td><td class="yes">Отдельный YT-канал</td><td class="yes">Главный формат</td><td class="weak">Частично</td></tr>
+        <tr><td>Vitality</td><td class="yes">1.4M</td><td class="yes">Да</td><td class="yes">Да</td><td class="yes">Да · RushBee</td></tr>
+        <tr><td>G2</td><td class="yes">1.5M</td><td class="weak">Частично · мультигейм</td><td class="weak">Частично</td><td class="weak">Частично</td></tr>
+        <tr><td>FaZe</td><td class="yes">6.5M</td><td class="no">В основном лайфстайл</td><td class="no">Нет</td><td class="weak">Перестраиваются</td></tr>
+        <tr><td>Monte</td><td class="weak">40.9K</td><td class="weak">Минимально</td><td class="no">Нет</td><td class="no">Нет</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 04 ТИПЫ КОНТЕНТА -->
+<div class="section" id="content">
+  <div class="sec-head"><span class="sec-num">04</span><span class="sec-title">Типы контента</span></div>
+
+  <div class="card">
+    <div class="card-header"><div class="cnum cn1">1</div><div><div class="card-title">Развлекательный контент</div><div class="card-sub">Охваты и первое знакомство с брендом</div></div><span class="badge b-amber">Слабая конверсия</span></div>
+    <div class="card-body">
+      <p class="desc">Задача — охваты и первое знакомство. Человек видит ролик при скролле, смотрит, идёт дальше. Без крючка в конце весь трафик уходит в воздух. Крючок — незакрытый вопрос, обещание следующей части, или название бренда в кульминации. Когда ролик репостят в паблики — он тянет за собой ссылку на нас.</p>
+      <div class="meta-grid">
+        <div class="meta-item"><div class="meta-key">Задача</div><div class="meta-val">Охваты, знакомство с брендом</div></div>
+        <div class="meta-item"><div class="meta-key">Метрика успеха</div><div class="meta-val">Просмотры, репосты, completion rate</div></div>
+        <div class="meta-item"><div class="meta-key">Формат</div><div class="meta-val">Нарезки, хайлайты, мемы, клипы</div></div>
+        <div class="meta-item"><div class="meta-key">Бренд-элемент</div><div class="meta-val">Движущийся визуальный ID, стиль монтажа</div></div>
+      </div>
+      <div class="pcc">
+        <div class="pc"><div class="pc-label pl">Плюсы</div><ul class="pclist pos"><li>Высокие охваты при низком бюджете</li><li>Хорошо расходится по пабликам</li><li>Легко тестировать разные форматы</li></ul></div>
+        <div class="pc"><div class="pc-label ml">Минусы</div><ul class="pclist neg"><li>Не конвертирует без крючка</li><li>Не даёт причину подписаться</li><li>Случайная аудитория</li></ul></div>
+        <div class="pc"><div class="pc-label cl">Как надо</div><ul class="pclist con"><li>Движущийся брендинг, не статичный тег</li><li>Первые 3 сек — хук без приветствий</li><li>В конце — ссылка или недосказанность</li><li>Минимум 5 роликов перед выводами</li></ul></div>
+      </div>
+      <div class="open-label">Открытые вопросы</div>
+      <div class="tag-list"><span class="tag">Как выглядит брендинг-элемент?</span><span class="tag">Какой крючок ведёт на сайт?</span><span class="tag">Кто монтирует?</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="cnum cn2">2</div><div><div class="card-title">Маскот-контент</div><div class="card-sub">Удержание внимания и ассоциативный брендинг</div></div><span class="badge b-blue">Средняя конверсия</span></div>
+    <div class="card-body">
+      <p class="desc">Маскот — это не логотип. Это инструмент удержания внимания. Люди привязываются к визуальному образу быстрее, чем к названию бренда. Два режима: фоновая залипательная петля (повышает completion rate) или полноценный участник с характером. Долгосрочно — универсальный актив для рекламы, превью и ивентов.</p>
+      <div class="meta-grid">
+        <div class="meta-item"><div class="meta-key">Задача</div><div class="meta-val">Удержание внимания, узнаваемость</div></div>
+        <div class="meta-item"><div class="meta-key">Метрика успеха</div><div class="meta-val">Completion rate, CTR на сайт</div></div>
+        <div class="meta-item"><div class="meta-key">Форматы</div><div class="meta-val">Фоновая петля, реакции, рекламные вставки</div></div>
+        <div class="meta-item"><div class="meta-key">Референс</div><div class="meta-val">Горилла казино, залипательные фоны</div></div>
+      </div>
+      <div class="pcc">
+        <div class="pc"><div class="pc-label pl">Плюсы</div><ul class="pclist pos"><li>Универсальный актив для всех форматов</li><li>Повышает completion rate</li><li>Масштабируется на ивенты и мерч</li></ul></div>
+        <div class="pc"><div class="pc-label ml">Минусы</div><ul class="pclist neg"><li>Нужна разработка — риск не зайдёт</li><li>Производство дороже</li><li>Разовый маскот не работает</li></ul></div>
+        <div class="pc"><div class="pc-label cl">Как надо</div><ul class="pclist con"><li>Сначала определить роль: фон или участник</li><li>Прописать 3–5 эмоций до производства</li><li>Использовать в каждом ролике</li><li>Узнаваем без текста и логотипа</li></ul></div>
+      </div>
+      <div class="open-label">Открытые вопросы</div>
+      <div class="tag-list"><span class="tag">Фон или участник?</span><span class="tag">Кто рисует / анимирует?</span><span class="tag">Какой характер?</span><span class="tag">Реагирует на игру?</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="cnum cn3">3</div><div><div class="card-title">Обучающий / гайд-контент</div><div class="card-sub">Самый сильный тип по конверсии в переходы на сайт</div></div><span class="badge b-green">Сильная конверсия</span></div>
+    <div class="card-body">
+      <p class="desc">Человек уже в режиме «хочу узнать больше» — ссылка в описании реально кликается. AI-персонаж или девочка как ведущая между сценами создаёт ощущение бренда и структурный разрыв в монтаже. Лучше всего работает на YouTube: человек вводит «как делать [x] в cs2» и находит наш ролик — поисковый трафик с намерением.</p>
+      <div class="meta-grid">
+        <div class="meta-item"><div class="meta-key">Задача</div><div class="meta-val">Переходы на сайт, доверие, экспертность</div></div>
+        <div class="meta-item"><div class="meta-key">Метрика успеха</div><div class="meta-val">CTR по ссылке, подписки</div></div>
+        <div class="meta-item"><div class="meta-key">Форматы</div><div class="meta-val">Гайды, тирлисты, разборы, туториалы</div></div>
+        <div class="meta-item"><div class="meta-key">Лучшая платформа</div><div class="meta-val">YouTube (поиск) + Shorts (воронка)</div></div>
+      </div>
+      <div class="pcc">
+        <div class="pc"><div class="pc-label pl">Плюсы</div><ul class="pclist pos"><li>Мотивированный человек — ссылка кликается</li><li>Строит авторитет портала</li><li>Долгосрочный SEO-трафик с YouTube</li></ul></div>
+        <div class="pc"><div class="pc-label ml">Минусы</div><ul class="pclist neg"><li>Охват ниже чем у развлекалова</li><li>Нужен реально полезный контент</li><li>Нужен сценарий и ведущий</li></ul></div>
+        <div class="pc"><div class="pc-label cl">Как надо</div><ul class="pclist con"><li>Short как тизер, длинный YouTube как база</li><li>CTA в конце и в описании каждого ролика</li><li>Заголовок под поиск: «Как [x] в CS2 2025»</li><li>AI-персонаж как структурный элемент</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="cnum cn4">4</div><div><div class="card-title">FOMO / Тренд-контент</div><div class="card-sub">Страх пропустить мету — мощный крючок для CS-аудитории</div></div><span class="badge b-purple">Быстрые охваты + CTR</span></div>
+    <div class="card-body">
+      <p class="desc">В CS это работает особенно сильно: мета меняется, вышел патч, появилась имба — это триггеры. Человек боится отстать, поэтому кликает и досматривает. Сила типа — скорость: если первые, собираем весь трафик по теме. Хорошо комбинируется с обучалкой: короткий FOMO-хук в TikTok/Shorts — полный разбор на сайте.</p>
+      <div class="meta-grid">
+        <div class="meta-item"><div class="meta-key">Задача</div><div class="meta-val">Охваты + переходы на сайт за деталями</div></div>
+        <div class="meta-item"><div class="meta-key">Метрика успеха</div><div class="meta-val">Просмотры в первые 24ч, CTR на сайт</div></div>
+        <div class="meta-item"><div class="meta-key">Триггеры</div><div class="meta-val">Патчи, мета-сдвиги, нерфы, новые карты</div></div>
+        <div class="meta-item"><div class="meta-key">Связка</div><div class="meta-val">TikTok хук — разбор на сайте</div></div>
+      </div>
+      <div class="pcc">
+        <div class="pc"><div class="pc-label pl">Плюсы</div><ul class="pclist pos"><li>Высокий hook-rate — FOMO работает мгновенно</li><li>Органическая причина перейти на сайт</li><li>Не нужен сложный продакшн</li></ul></div>
+        <div class="pc"><div class="pc-label ml">Минусы</div><ul class="pclist neg"><li>Срок жизни короткий — 3 дня</li><li>Нужен постоянный мониторинг</li><li>Опоздали — трафик у других</li></ul></div>
+        <div class="pc"><div class="pc-label cl">Как надо</div><ul class="pclist con"><li>Подписаться на датамайнеров и PTR</li><li>Выходить раньше крупных каналов</li><li>Комбинировать: хук — разбор на сайте</li><li>Заголовок с цифрой или «это всё меняет»</li></ul></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 05 ВОРОНКА -->
+<div class="section" id="funnel">
+  <div class="sec-head"><span class="sec-num">05</span><span class="sec-title">Воронка по платформам</span></div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:1.25rem;line-height:1.8">Каждая платформа — своя логика движения пользователя. Общая цель — довести человека до сайта, но путь разный.</p>
+  <div class="funnel-grid">
+    <div class="fc">
+      <div class="fc-top"><div class="dot dt"></div><div><div class="pname">TikTok</div><div class="pdesc">Открытие · случайная аудитория</div></div></div>
+      <div class="fc-body">
+        <div class="fstep"><div class="fnum">1</div><div class="ftext"><strong>Хук в первые 3 сек</strong> — без приветствий. Экшн, цифра или провокация</div></div>
+        <div class="farrow">v</div>
+        <div class="fstep"><div class="fnum">2</div><div class="ftext"><strong>Контент 15–45 сек</strong> — развлечение, FOMO или краткий гайд. Маскот в кадре</div></div>
+        <div class="farrow">v</div>
+        <div class="fstep"><div class="fnum">3</div><div class="ftext"><strong>Крючок в конце</strong> — «разбор по ссылке» или недосказанность в комменты</div></div>
+        <div class="farrow">v</div>
+        <div class="fstep"><div class="fnum">4</div><div class="ftext"><strong>Ссылка в профиле + пин в комментах</strong> — кликабельных ссылок в видео нет</div></div>
+        <div class="fcta">Переход на сайт за полным контентом</div>
+      </div>
+    </div>
+    <div class="fc">
+      <div class="fc-top"><div class="dot di"></div><div><div class="pname">Instagram Reels</div><div class="pdesc">Комьюнити · тёплая аудитория</div></div></div>
+      <div class="fc-body">
+        <div class="fstep"><div class="fnum">1</div><div class="ftext"><strong>Reels для охвата</strong> — тот же контент что в TikTok, адаптированный</div></div>
+        <div class="farrow">v</div>
+        <div class="fstep"><div class="fnum">2</div><div class="ftext"><strong>Stories для подписчиков</strong> — опросы, реакции, закулисье. 86% досматривают</div></div>
+        <div class="farrow">v</div>
+        <div class="fstep"><div class="fnum">3</div><div class="ftext"><strong>Ссылка в bio + свайп-ап в Stories</strong> — прямой переход на сайт</div></div>
+        <div class="farrow">v</div>
+        <div class="fstep"><div class="fnum">4</div><div class="ftext"><strong>Reels охват — Stories дискуссия — сайт</strong></div></div>
+        <div class="fcta">Stories конвертируют лучше всего</div>
+      </div>
+    </div>
+    <div class="fc">
+      <div class="fc-top"><div class="dot dy"></div><div><div class="pname">YouTube Shorts</div><div class="pdesc">Поиск · воронка в длинный контент</div></div></div>
+      <div class="fc-body">
+        <div class="fstep"><div class="fnum">1</div><div class="ftext"><strong>Short как тизер</strong> — 30–60 сек хайлайт или вопрос без ответа</div></div>
+        <div class="farrow">v</div>
+        <div class="fstep"><div class="fnum">2</div><div class="ftext"><strong>Ссылка на длинное видео или сайт</strong> — в описании, кликабельно</div></div>
+        <div class="farrow">v</div>
+        <div class="fstep"><div class="fnum">3</div><div class="ftext"><strong>Поиск работает на нас</strong> — «CS2 гайд 2025» находят сами</div></div>
+        <div class="farrow">v</div>
+        <div class="fstep"><div class="fnum">4</div><div class="ftext"><strong>Shorts — длинный YouTube — сайт</strong> — трёхступенчатая воронка</div></div>
+        <div class="fcta">Поисковый трафик с намерением — самый ценный</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 06 ИССЛЕДОВАНИЯ -->
+<div class="section" id="research">
+  <div class="sec-head"><span class="sec-num">06</span><span class="sec-title">Что говорят исследования</span></div>
+
+  <div class="research-card">
+    <div class="research-title">Алгоритм TikTok 2026 — что реально двигает</div>
+    <div class="algo-grid">
+      <div class="algo-box"><div class="algo-name">Репосты</div><div class="algo-w">Вес x10 vs 2024</div></div>
+      <div class="algo-box"><div class="algo-name">Комментарии</div><div class="algo-w">Сигнал комьюнити</div></div>
+      <div class="algo-box"><div class="algo-name">Completion rate</div><div class="algo-w">Досмотры = раздача</div></div>
+      <div class="algo-box"><div class="algo-name">Лайки</div><div class="algo-w">Наименьший вес</div></div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-box"><div class="snum sy">8–12%</div><div class="slabel">целевой engagement ratio (репосты+комменты+сохранения) / просмотры</div></div>
+      <div class="stat-box"><div class="snum sg">3 сек</div><div class="slabel">есть чтобы зацепить до скролла</div></div>
+      <div class="stat-box"><div class="snum sb">1x/день</div><div class="slabel">оптимальная частота. Больше 3 — алгоритм штрафует</div></div>
+      <div class="stat-box"><div class="snum spu">86%</div><div class="slabel">completion rate Instagram Stories в среднем</div></div>
+    </div>
+    <p class="rtext">Органический охват TikTok резко упал в 2025. Строить только на TikTok опасно. Собственная площадка (сайт, Telegram) должна быть параллельным приоритетом.</p>
+  </div>
+
+  <div class="research-card">
+    <div class="research-title">Хуки которые работают в CS-контенте</div>
+    <div class="hook-grid">
+      <div class="hook"><div class="hook-name">Челлендж-хук</div><div class="hook-f">«Я сыграл 500 матчей с ограничением X и вот что понял»</div><div class="hook-w">Создаёт ставку и обещает ответ. Работает на YouTube и TikTok</div></div>
+      <div class="hook"><div class="hook-name">FOMO-хук</div><div class="hook-f">«Все топы уже используют ЭТО, а ты нет»</div><div class="hook-w">Давит на страх отстать от меты. В CS — мощнейший триггер</div></div>
+      <div class="hook"><div class="hook-name">Цифра-хук</div><div class="hook-f">«Это убивает за 0.3 сек — вот доказательство»</div><div class="hook-w">Конкретика = доверие. Геймеры любят точные данные</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 07 ПРАВИЛА -->
+<div class="section" id="rules">
+  <div class="sec-head"><span class="sec-num">07</span><span class="sec-title">Как надо и как не надо</span></div>
+  <div class="dd-grid">
+    <div class="dd-card">
+      <div class="dd-title dd-do">Делать</div>
+      <ul class="dd-list do">
+        <li>Начинать видео с хука — без «привет, с вами канал X»</li>
+        <li>Ставить ссылку на сайт в каждый обучающий ролик</li>
+        <li>Следить за completion rate — главный сигнал алгоритму</li>
+        <li>Публиковать в одно и то же время каждый день</li>
+        <li>Реагировать на патчи и мету быстрее конкурентов</li>
+        <li>Строить Telegram параллельно — своя аудитория вне алгоритмов</li>
+        <li>Тестировать минимум 5 роликов на формат перед выводами</li>
+        <li>Отвечать на комментарии — это алгоритмический сигнал</li>
+        <li>Использовать маскота в каждом ролике, не только иногда</li>
+        <li>Каждый ролик заканчивать призывом на сайт</li>
+      </ul>
+    </div>
+    <div class="dd-card">
+      <div class="dd-title dd-dont">Не делать</div>
+      <ul class="dd-list dont">
+        <li>Начинать с приветствий — первые 3 сек решают всё</li>
+        <li>Гнаться за просмотрами без метрики конверсии</li>
+        <li>Строить всю стратегию только на TikTok — органика упала</li>
+        <li>Постить больше 3 раз в день — алгоритм штрафует</li>
+        <li>Копировать стиль один в один — нужен свой визуальный ID</li>
+        <li>Делать выводы по 1–2 роликам — нужна выборка 5+</li>
+        <li>Запускать маскота без концепта кто он и что делает</li>
+        <li>Игнорировать комментарии — потеря сигнала и аудитории</li>
+        <li>Делать Shorts длиннее 60 сек без причины</li>
+        <li>Ставить ссылку только на главную — лучше на конкретную страницу</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 08 С ЧЕГО НАЧАТЬ -->
+<div class="section" id="next">
+  <div class="sec-head"><span class="sec-num">08</span><span class="sec-title">С чего начать</span></div>
+  <ul class="steps-list">
+    <li>Снять первые 5 роликов вокруг предсказаний — взять ближайшие матчи, записать прогноз до и разбор после</li>
+    <li>Придумать визуальный ID — что будет появляться в каждом ролике и делать его узнаваемым. Звук, цвет, движение, маскот — но что-то одно и везде</li>
+    <li>Определить визуальный стиль — лого, цвета, шрифты, оформление субтитров и плашек. Это должно быть одинаково во всех роликах на всех платформах чтобы нас узнавали без названия канала</li>
+    <li>Выбрать маскота или визуальный крючок — то что будет в каждом ролике и сделает нас узнаваемыми до того как человек прочитает название канала</li>
+    <li>Через месяц посмотреть что залетело лучше всего и делать больше именно этого. Не угадывать — смотреть на цифры</li>
+  </ul>
+  <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:14px 16px;margin-top:1rem">
+    <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:10px"><strong style="color:var(--text)">Главный вывод по конкурентам:</strong> у большинства есть данные — но нет голоса. Liquipedia — вики без мнений. EGW — завязан на ставки. BLAST молчит между турнирами. Leetify и Scope имеют уникальную статистику — и ни одного видео о ней. Свободная ниша: портал который берёт данные отовсюду и объясняет их простым языком через видео.</p>
+    <p style="font-size:13px;color:var(--muted);line-height:1.7"><strong style="color:var(--accent)">Наше конкурентное преимущество:</strong> рейтинг предсказаний на матчи — эксклюзивный актив которого нет ни у кого. Именно он превращает портал из ещё одного CS2-сайта в медиа с собственным голосом. Все типы контента должны вести к одному: <strong style="color:var(--text)">«полный рейтинг на сайте».</strong></p>
+  </div>
+</div>
+
+</div>
+<footer>CS-портал · Контент-стратегия 2025–2026 · Данные: TikTok, HLTV, Esports Charts, Liquipedia, официальные страницы команд</footer>
+</body>
+</html>
